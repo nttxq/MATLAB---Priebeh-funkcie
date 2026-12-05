@@ -3,7 +3,7 @@ clear all
 close all
 % moje VUT ID - 294585
 
-%% DOSADENIE HODNÔT DO ROVNICE testxxxx
+%% DOSADENIE HODNÔT DO ROVNICE
 A=2;
 B=9;
 C=4;
