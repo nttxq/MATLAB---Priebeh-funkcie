@@ -3,7 +3,7 @@ clear all
 close all
 % moje VUT ID - 294585
 
-%% DOSADENIE HODNÔT DO ROVNICE
+%% DOSADENIE ČÍSIEL DO ROVNICE
 A=2;
 B=9;
 C=4;
@@ -25,18 +25,19 @@ f(x)=14/(x+6)+10/(x-10)+(3/5)*x
 % D(f) = R \ {-6,10}
 
 % PRIESEČNÍKY
-% Py [0,?]
-% dosadenie za x hodnotu 0 pre výpočet Py
+% Py [0,?], Priesečník s osou y
+% dosadenie za x hodnotu 0
 Py=f(0) % Py[0, 4/3]
 
 % výpočet x hodnôt, keď funkciu položíme = 0:
+% výpočet priesečníkov s osou x
 Px=solve(f)
 suradnice=double(Px) % prevod hodnoty
 % Px [8.3257,0] <-- zvyšok obsahuje imaginárnu jednotku (i)
 
 % PÁRNOSŤ / NEPÁRNOSŤ 
 % vzorec: f(-x)=f(x) --> párna (sudá)
-% vzorec: f(-x)= -f(x) --> nepárna (lichá)
+% vzorec: f(-x)=-f(x) --> nepárna (lichá)
 % isequal robí to, že položime funkcie do rovnosti
 parna=isequal(f(-x),f(x)) % 0
 neparna=isequal(f(-x),-f(x)) % 0
@@ -44,8 +45,8 @@ neparna=isequal(f(-x),-f(x)) % 0
 
 % KDE JE FUNKCIA NAD A POD OSOU
 % intervaly: (-inf,-6)a (-6,8.3257) a (8.3257,10) a (10,inf)
-% dosadenie čísiel fo intervalov:
-viemf=f([-7 0 9 11]) 
+% dosadenie čísiel do intervalov:
+viemf=f([-7 0 9 11])
 viemf=double(viemf)
 % z toho vyplýva:
 % f(x) < 0: (-inf,-6) a (8.3257,10) - pod osou
@@ -57,9 +58,10 @@ viemf=double(viemf)
 syms x
 f(x)=14/(x+6)+10/(x-10)+(3/5)*x;
 df(x)=diff(f) % výsledok derivácie: - 14/(x + 6)^2 - 10/(x - 10)^2 + 3/5
+
 stac=solve(df) % deriváciu položíme nule
 stac=double(stac)
-% stacionarne body: 14.2044, -10.9251, 5.5016, -0.7809
+% stacionárne body: 14.2044, -10.9251, 5.5016, -0.7809
 % + body -6, 10
 % číselná os: -10.9251 < -6 < -0.7809 < 5.5016 < 10 < 14.2044
 
@@ -86,18 +88,18 @@ Y4=f(14.2044)
 Y4=double(Y4)
 
 % lokálne maximá:
-M1=[-10.9251, -9.8755];
-M2=[5.5016, 2.2952];
+M1=[-10.9251, Y1]; % M1=[-10.9251, -9.8755];
+M2=[5.5016, Y3]; % M2=[5.5016, 2.2952]
 % lokálne minimá
-m1=[-0.7809, 1.2863];
-m2=[14.2044, 11.5940];
+m1=[-0.7809, Y2]; % m1=[-0.7809, 1.2863]
+m2=[14.2044, Y4]; % m2=[14.2044, 11.5940]
 
 %% 3
 % DRUHÁ DERIVÁCIA
 ddf(x)=diff(df)
 % výpočet x v druhej derivácii
-nuldd=solve(ddf)
-nuldd=double(nuldd)
+nuladd=solve(ddf)
+nuladd=double(nuladd)
 % koreň: 2.4482
 % dosadíme do pôvodnej funckie
 inflx=f(2.4482)
@@ -159,7 +161,7 @@ plot(I(1),I(2),'gx','MarkerSize',10)
 title('Priebeh funkcie')
 xlabel('x')
 ylabel('y')
-legend('f(x)','f(x)','f(x)','Zvislá asymptota x=-6','Zvislá asymptota x=10','os x','os y','Asymptota so smernicou','Lokálne maximum','Lokálne maximum','Lokálne minimum','Lokálne minimum','Inflexný bod')
+legend('f(x)','f(x)','f(x)','os x','os y','Zvislá asymptota x=-6','Zvislá asymptota x=10','Asymptota so smernicou','Lokálne maximum','Lokálne maximum','Lokálne minimum','Lokálne minimum','Inflexný bod')
 xlim([-15,15])
 ylim([-20,20])
 
