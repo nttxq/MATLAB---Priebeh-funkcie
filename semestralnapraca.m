@@ -20,8 +20,10 @@ f(x)=14/(x+6)+10/(x-10)+(3/5)*x
 %% 1
 % DEFINIČNÝ OBOR FUNKCIE 
 % - menovatel sa nesmie rovnať 0
-% x+6=0, x=-6
-% x-10=0, x=10
+menovatel1=x+6;
+menovatel2=x-10;
+riesenie1=solve(menovatel1) % -6
+riesenie2=solve(menovatel2) % 10
 % D(f) = R \ {-6,10}
 
 % PRIESEČNÍKY
@@ -55,7 +57,6 @@ viemf=double(viemf)
 
 %% 2
 % PRVÁ DERIVÁCIA
-syms x
 f(x)=14/(x+6)+10/(x-10)+(3/5)*x;
 df(x)=diff(f) % výsledok derivácie: - 14/(x + 6)^2 - 10/(x - 10)^2 + 3/5
 
