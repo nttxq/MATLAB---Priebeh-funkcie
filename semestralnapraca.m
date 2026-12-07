@@ -89,11 +89,11 @@ Y4=f(14.2044)
 Y4=double(Y4)
 
 % lokálne maximá:
-M1=[-10.9251, Y1]; % M1=[-10.9251, -9.8755];
-M2=[5.5016, Y3]; % M2=[5.5016, 2.2952]
+M1=[-10.9251 Y1]; % M1=[-10.9251, -9.8755];
+M2=[5.5016 Y3]; % M2=[5.5016, 2.2952]
 % lokálne minimá
-m1=[-0.7809, Y2]; % m1=[-0.7809, 1.2863]
-m2=[14.2044, Y4]; % m2=[14.2044, 11.5940]
+m1=[-0.7809 Y2]; % m1=[-0.7809, 1.2863]
+m2=[14.2044 Y4]; % m2=[14.2044, 11.5940]
 
 %% 3
 % DRUHÁ DERIVÁCIA
@@ -106,7 +106,7 @@ nuladd=double(nuladd)
 inflx=f(2.4482)
 inflx=double(inflx)
 % inflexný bod:
-I=[2.4482, 1.8019];
+I=[2.4482 1.8019];
 
 % KDE JE KONKÁVNA / KONVEXNÁ ?
 % 4 intervaly: (-inf,-6)U(-6,2.4482)U(2.4482,10)U(10,inf)
@@ -165,4 +165,3 @@ ylabel('y')
 legend('f(x)','f(x)','f(x)','os x','os y','Zvislá asymptota x=-6','Zvislá asymptota x=10','Asymptota so smernicou','Lokálne maximum','Lokálne maximum','Lokálne minimum','Lokálne minimum','Inflexný bod')
 xlim([-15,15])
 ylim([-20,20])
-
